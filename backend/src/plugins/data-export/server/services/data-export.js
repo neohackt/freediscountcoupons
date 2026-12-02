@@ -14,7 +14,7 @@ const UID_MAP = {
 };
 
 const POPULATE_MAP = {
-  stores: ['logo', 'categories', 'coupons', 'og_image'],
+  stores: ['categories', 'coupons'],
   coupons: ['store', 'categories', 'countries'],
   categories: ['parent', 'stores', 'coupons', 'og_image'],
 };
@@ -82,20 +82,13 @@ function flattenStore(record) {
     'Name': safeCell(record.name),
     'Slug': safeCell(record.slug),
     'Website URL': safeCell(record.website_url),
-    'Description': safeCell(record.description),
-    'Description HTML': safeCell(record.description_html),
-    'FAQs': safeCell(record.faqs),
     'SEO Title': safeCell(record.seo_title),
     'SEO Description': safeCell(record.seo_description),
     'Popular': safeCell(record.is_popular),
     'Featured': safeCell(record.is_featured),
-    'Noindex': safeCell(record.noindex),
-    'Aliases': safeCell(record.aliases),
     'Categories': Array.isArray(record.categories)
       ? record.categories.map(c => c?.name || c?.slug || '').filter(Boolean).join(', ')
       : '',
-    'Logo URL': mediaUrl(record.logo),
-    'OG Image URL': mediaUrl(record.og_image),
     'Country': safeCell(record.country),
     'Currency': safeCell(record.currency),
     'Affiliate URL': safeCell(record.affiliate_url),
@@ -173,11 +166,10 @@ const FLATTENERS = {
 // records, so an empty export still contains a complete header row.
 const HEADERS = {
   stores: [
-    'Document ID', 'ID', 'Name', 'Slug', 'Website URL', 'Description',
-    'Description HTML', 'FAQs', 'SEO Title', 'SEO Description', 'Popular',
-    'Featured', 'Noindex', 'Aliases', 'Categories', 'Logo URL',
-    'OG Image URL', 'Country', 'Currency', 'Affiliate URL',
-    'Paid Traffic Enabled', 'Created At', 'Updated At', 'Published At',
+    'Document ID', 'ID', 'Name', 'Slug', 'Website URL', 'SEO Title',
+    'SEO Description', 'Popular', 'Featured', 'Categories', 'Country',
+    'Currency', 'Affiliate URL', 'Paid Traffic Enabled', 'Created At',
+    'Updated At', 'Published At',
   ],
   coupons: [
     'Document ID', 'ID', 'Title', 'Code', 'Description', 'Discount Type',
