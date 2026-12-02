@@ -1,0 +1,25 @@
+{
+  "name": "data-export",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Export CMS data to Excel and CSV from the Strapi admin panel",
+  "strapi": {
+    "kind": "plugin",
+    "name": "data-export",
+    "displayName": "Export Data",
+    "description": "Download stores, coupons, and categories as XLSX or CSV"
+  },
+  "exports": {
+    "./strapi-server": {
+      "source": "./server/index.js",
+      "require": "./server/index.js",
+      "default": "./server/index.js"
+    },
+    "./strapi-admin": {
+      "source": "./admin/src/index.tsx",
+      "import": "./admin/src/index.tsx",
+      "default": "./admin/src/index.tsx"
+    },
+    "./package.json": "./package.json"
+  }
+}

@@ -6,6 +6,10 @@ const config = ({ env }: Core.Config.Shared.ConfigParams): Core.Config.Plugin =>
     enabled: true,
     resolve: './src/plugins/csv-import',
   },
+  'data-export': {
+    enabled: true,
+    resolve: './src/plugins/data-export',
+  },
   upload: {
     config: {
       provider: '@strapi/provider-upload-local',
