@@ -40,14 +40,16 @@ async function getStores(): Promise<StrapiStore[]> {
 async function getCategories(): Promise<StrapiCategory[]> {
   try {
     const response = await fetch(
-      `${STRAPI_URL}/api/categories?fields=0&populate=0&pagination[pageSize]=100`,
+      `${STRAPI_URL}/api/categories?fields=slug,updatedAt&pagination[pageSize]=100&filters[publishedAt][$notNull]=true`,
       { next: { revalidate: 3600 } }
     );
     const data = await response.json();
-    return (data.data || []).map((c: { slug: string; updatedAt: string }) => ({
-      slug: c.slug,
-      updatedAt: c.updatedAt,
-    }));
+    return (data.data || [])
+      .filter((c: { slug?: string }) => typeof c?.slug === 'string' && c.slug.length > 0)
+      .map((c: { slug: string; updatedAt: string }) => ({
+        slug: c.slug,
+        updatedAt: c.updatedAt,
+      }));
   } catch {
     return [];
   }
