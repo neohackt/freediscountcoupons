@@ -58,3 +58,15 @@ coupons.csv
 stores.csv
 sample_*.csv
 test_*.csv
+
+# production environment and backups
+.env.production
+.env.backup*
+.env.*.backup
+backend/.env.production
+backend/.env.backup*
+
+# application logs
+logs/
+*.log
+frontend/logs/
